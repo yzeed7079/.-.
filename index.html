@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background-color: #dccdbd; margin: 0; font-family: sans-serif; }
+        
+        /* شاشة التحميل */
+        #loader {
+            position: fixed; width: 100%; height: 100%; background: #dccdbd;
+            display: flex; justify-content: center; align-items: center; z-index: 999;
+            animation: fadeOut 1s forwards 2s;
+        }
+        #loader img { width: 150px; animation: spin 1.5s linear infinite; }
+
+        .main-box { 
+            background: white; width: 85%; max-width: 500px; margin: 50px auto; 
+            padding: 40px; border-radius: 30px; text-align: center; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in;
+        }
+        .logo { width: 180px; height: 180px; border-radius: 50%; margin-bottom: 25px; border: 5px solid #dccdbd; }
+        
+        /* نص كبير وواضح */
+        .title { font-size: 28px; font-weight: bold; margin-bottom: 20px; color: #1a1a1a; }
+        .big-desc { 
+            background: #fdfdfd; border: 2px solid #ddd; padding: 25px; 
+            border-radius: 20px; margin-bottom: 30px; font-size: 19px; line-height: 1.8; color: #333;
+        }
+        
+        /* أزرار كبيرة */
+        button { 
+            display: block; width: 100%; padding: 22px; margin: 15px 0; 
+            border: none; border-radius: 15px; background: #000; color: white; 
+            font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; 
+        }
+        button:hover { background: #333; transform: scale(1.03); }
+
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="loader"><img src="https://i.postimg.cc/k47ZfGg4/13810.png" alt="Loading"></div>
+
+<div class="main-box">
+    <img src="https://i.postimg.cc/k47ZfGg4/13810.png" class="logo" alt="SMA">
+    <div class="title">هيئة الإعلام والبث - SMA</div>
+    <div class="big-desc">
+        هيئة الإعلام والبث هي هيئة لنقل الأخبار والأحداث الرسمية ويتم نشرها للجميع لكي يصل للجميع الخبر والحدث.
+    </div>
+
+    <button onclick="send('إضافة إعلان')">إضافة إعلان</button>
+    <button onclick="send('إنشاء مقابلة')">إنشاء مقابلة</button>
+    <button onclick="send('طلب نداء')">طلب نداء للهيئة</button>
+</div>
+
+<script>
+    function send(type) {
+        const hook = "https://discord.com/api/webhooks/1508666318641954997/UYfxIfnMhcDeKCaMu-84p1r4CYm3yCpoulknYmv-zxuNtu6Z-DncKO892Y7z1wkoL2uV";
+        let name = prompt("أدخل اسمك في ديسكورد:");
+        if (!name) return;
+        let desc = prompt("أدخل التفاصيل:");
+        if (!desc) return;
+        
+        fetch(hook, {
+            method: "POST",
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({content: "@here **طلب جديد:** " + type + "\nالمستخدم: " + name + "\nالوصف: " + desc})
+        }).then(() => alert("تم الإرسال!"));
+    }
+</script>
+</body>
+</html>
